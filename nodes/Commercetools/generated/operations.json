@@ -26485,6 +26485,73 @@
     "requiresKey": false,
     "requiresVersion": false
   },
+  "validateExtension": {
+    "name": "Validate Extension",
+    "value": "validateExtension",
+    "method": "POST",
+    "urlTemplate": "/{{project-key}}/extensions/validate",
+    "bodyFields": [
+      {
+        "name": "destination.type",
+        "type": "string",
+        "required": false,
+        "example": "HTTP",
+        "description": "Destination › type"
+      },
+      {
+        "name": "destination.url",
+        "type": "string",
+        "required": false,
+        "example": "https://example.azurewebsites.net/api/extension",
+        "description": "Destination › url"
+      },
+      {
+        "name": "destination.authentication.type",
+        "type": "string",
+        "required": false,
+        "example": "AzureFunctions",
+        "description": "Destination › authentication › type"
+      },
+      {
+        "name": "destination.authentication.key",
+        "type": "string",
+        "required": false,
+        "example": "some-azure-function-code",
+        "description": "Destination › authentication › key"
+      },
+      {
+        "name": "triggers",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "resourceTypeId": "cart",
+            "actions": [
+              "Create",
+              "Update"
+            ]
+          }
+        ],
+        "description": "Triggers"
+      },
+      {
+        "name": "key",
+        "type": "string",
+        "required": true,
+        "example": "my-extension",
+        "description": "Key"
+      }
+    ],
+    "actionBodyFields": [],
+    "queryParams": [],
+    "description": "Checks an [ExtensionDraft](ctp:api:type:ExtensionDraft) without creating an [Extension](ctp:api:type:Extension). Returns a `200` status if the draft is valid, or the same `400` errors as [Create Extension](ctp:api:endpoint:/{projectKey}/extensions:POST) otherwise.\n\nChecks that depend on the Extensions already in the Project are skipped, so a draft that passes can still be rejected by Create Extension:\n\n- the maximum number of Extensions in a Project\n- uniqueness of the `key`\n- that the Extensions in `dependencies` exist and are triggered by the same resource types and actions, and the depth and cycles of the resulting chain\n",
+    "folder": "Extensions",
+    "subFolder": "",
+    "isUpdateAction": false,
+    "requiresId": false,
+    "requiresKey": false,
+    "requiresVersion": false
+  },
   "getExtensionByKey": {
     "name": "Get Extension by Key",
     "value": "getExtensionByKey",
