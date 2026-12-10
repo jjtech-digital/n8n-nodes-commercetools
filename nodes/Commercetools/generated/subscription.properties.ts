@@ -2,7 +2,7 @@
  * subscription.properties.ts
  *
  * AUTO-GENERATED — DO NOT EDIT MANUALLY
- * Generated at: 2026-12-08T06:10:38.532Z
+ * Generated at: 2026-12-10T06:13:11.491Z
  */
 
 import type { INodeProperties } from 'n8n-workflow';

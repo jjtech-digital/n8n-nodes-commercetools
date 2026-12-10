@@ -376,7 +376,7 @@
     ],
     "actionBodyFields": [],
     "queryParams": [],
-    "description": "If indexing is in progress or if Product Search is inactive, an [ObjectNotFound](ctp:api:type:ObjectNotFoundError) error is returned.\nIf inactive, you can [reactivate](/api/storefront-search-apis-overview#activate-the-product-search-api) it.\n",
+    "description": "If indexing is in progress or if Product Search is inactive, an [ObjectNotFound](ctp:api:type:ObjectNotFoundError) error is returned.\nIf inactive, you can [reactivate](/api/storefront-search-apis-overview#activate-the-product-search-api) it.\nIf the request uses a Search feature that is not enabled for the Project, a [SearchFeatureNotEnabled](ctp:api:type:SearchFeatureNotEnabledError) error is returned.\n",
     "folder": "Products",
     "subFolder": "",
     "isUpdateAction": false,
@@ -34563,6 +34563,27 @@
         "required": true,
         "example": true,
         "description": "Is Active"
+      },
+      {
+        "name": "custom.type.typeId",
+        "type": "string",
+        "required": false,
+        "example": "type",
+        "description": "Custom › type › type Id"
+      },
+      {
+        "name": "custom.type.id",
+        "type": "string",
+        "required": false,
+        "example": "placeholder",
+        "description": "Custom › type › id"
+      },
+      {
+        "name": "custom.fields.exampleStringField",
+        "type": "string",
+        "required": false,
+        "example": "TextString",
+        "description": "Custom › fields › example String Field"
       }
     ],
     "actionBodyFields": [],
