@@ -3242,6 +3242,66 @@
     "requiresKey": false,
     "requiresVersion": true
   },
+  "setProductVariantTaxClass": {
+    "name": "SetProductVariantTaxClass",
+    "value": "setProductVariantTaxClass",
+    "method": "POST",
+    "urlTemplate": "/{{project-key}}/products/{{product-id}}",
+    "bodyFields": [
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "example": "placeholder",
+        "description": "Version"
+      },
+      {
+        "name": "actions",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "action": "setProductVariantTaxClass",
+            "variantId": 2,
+            "taxClass": "gift-wrapped"
+          }
+        ],
+        "description": "Actions"
+      }
+    ],
+    "actionBodyFields": [
+      {
+        "name": "variantId",
+        "type": "number",
+        "required": false,
+        "example": 2,
+        "description": "Variant Id"
+      },
+      {
+        "name": "taxClass",
+        "type": "string",
+        "required": false,
+        "example": "gift-wrapped",
+        "description": "Tax Class"
+      }
+    ],
+    "queryParams": [
+      "priceCurrency",
+      "priceCountry",
+      "priceCustomerGroup",
+      "priceCustomerGroupAssignments",
+      "priceChannel",
+      "priceRecurrencePolicy",
+      "expand"
+    ],
+    "description": "If [Product price selection query parameters](/api/projects/productProjections#product-price-selection) are provided, the selected Prices are added to the response.\n\nA failed response can return a [DuplicatePriceScope](ctp:api:type:DuplicatePriceScopeError), [OverlappingPriceValidity](ctp:api:type:OverlappingPriceValidityError), [DuplicateVariantValues](ctp:api:type:DuplicateVariantValuesError), [DuplicateAttributeValue](ctp:api:type:DuplicateAttributeValueError), or [DuplicateAttributeValues](ctp:api:type:DuplicateAttributeValuesError) error.",
+    "folder": "Products",
+    "subFolder": "Update actions",
+    "isUpdateAction": true,
+    "requiresId": true,
+    "requiresKey": false,
+    "requiresVersion": true
+  },
   "setSearchKeywords": {
     "name": "SetSearchKeywords",
     "value": "setSearchKeywords",
@@ -3443,6 +3503,58 @@
           "id": "placeholder"
         },
         "description": "Tax Category"
+      }
+    ],
+    "queryParams": [
+      "priceCurrency",
+      "priceCountry",
+      "priceCustomerGroup",
+      "priceCustomerGroupAssignments",
+      "priceChannel",
+      "priceRecurrencePolicy",
+      "expand"
+    ],
+    "description": "If [Product price selection query parameters](/api/projects/productProjections#product-price-selection) are provided, the selected Prices are added to the response.\n\nA failed response can return a [DuplicatePriceScope](ctp:api:type:DuplicatePriceScopeError), [OverlappingPriceValidity](ctp:api:type:OverlappingPriceValidityError), [DuplicateVariantValues](ctp:api:type:DuplicateVariantValuesError), [DuplicateAttributeValue](ctp:api:type:DuplicateAttributeValueError), or [DuplicateAttributeValues](ctp:api:type:DuplicateAttributeValuesError) error.",
+    "folder": "Products",
+    "subFolder": "Update actions",
+    "isUpdateAction": true,
+    "requiresId": true,
+    "requiresKey": false,
+    "requiresVersion": true
+  },
+  "setTaxClass": {
+    "name": "SetTaxClass",
+    "value": "setTaxClass",
+    "method": "POST",
+    "urlTemplate": "/{{project-key}}/products/{{product-id}}",
+    "bodyFields": [
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "example": "placeholder",
+        "description": "Version"
+      },
+      {
+        "name": "actions",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "action": "setTaxClass",
+            "taxClass": "food"
+          }
+        ],
+        "description": "Actions"
+      }
+    ],
+    "actionBodyFields": [
+      {
+        "name": "taxClass",
+        "type": "string",
+        "required": false,
+        "example": "food",
+        "description": "Tax Class"
       }
     ],
     "queryParams": [
@@ -33492,6 +33604,52 @@
     "requiresKey": false,
     "requiresVersion": true
   },
+  "setParticipateInBestDealSelection": {
+    "name": "SetParticipateInBestDealSelection",
+    "value": "setParticipateInBestDealSelection",
+    "method": "POST",
+    "urlTemplate": "/{{project-key}}/cart-discounts/{{cart-discount-id}}",
+    "bodyFields": [
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "example": "placeholder",
+        "description": "Version"
+      },
+      {
+        "name": "actions",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "action": "setParticipateInBestDealSelection",
+            "participateInBestDealSelection": false
+          }
+        ],
+        "description": "Actions"
+      }
+    ],
+    "actionBodyFields": [
+      {
+        "name": "participateInBestDealSelection",
+        "type": "boolean",
+        "required": false,
+        "example": false,
+        "description": "Participate In Best Deal Selection"
+      }
+    ],
+    "queryParams": [
+      "expand"
+    ],
+    "description": "post CartDiscounts",
+    "folder": "Cart-discounts",
+    "subFolder": "Update actions",
+    "isUpdateAction": true,
+    "requiresId": true,
+    "requiresKey": false,
+    "requiresVersion": true
+  },
   "setRecurringOrderScope": {
     "name": "SetRecurringOrderScope",
     "value": "setRecurringOrderScope",
@@ -36071,9 +36229,50 @@
                 "amount": 0.08
               }
             ]
+          },
+          {
+            "name": "DE standard",
+            "amount": 0.19,
+            "includedInPrice": true,
+            "country": "DE"
           }
         ],
         "description": "Rates"
+      },
+      {
+        "name": "managedRates",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "key": "reduced",
+            "rates": [
+              {
+                "name": "DE reduced",
+                "amount": 0.07,
+                "country": "DE"
+              }
+            ]
+          }
+        ],
+        "description": "Managed Rates"
+      },
+      {
+        "name": "classRates",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "taxClass": "food",
+            "rates": [
+              {
+                "country": "DE",
+                "managedRate": "reduced"
+              }
+            ]
+          }
+        ],
+        "description": "Class Rates"
       }
     ],
     "actionBodyFields": [],
@@ -36087,6 +36286,132 @@
     "requiresId": false,
     "requiresKey": false,
     "requiresVersion": false
+  },
+  "addManagedTaxRate": {
+    "name": "AddManagedTaxRate",
+    "value": "addManagedTaxRate",
+    "method": "POST",
+    "urlTemplate": "/{{project-key}}/tax-categories/{{tax-category-id}}",
+    "bodyFields": [
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "example": "placeholder",
+        "description": "Version"
+      },
+      {
+        "name": "actions",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "action": "addManagedTaxRate",
+            "key": "reduced",
+            "rate": {
+              "name": "DE reduced",
+              "amount": 0.07,
+              "country": "DE"
+            }
+          }
+        ],
+        "description": "Actions"
+      }
+    ],
+    "actionBodyFields": [
+      {
+        "name": "key",
+        "type": "string",
+        "required": false,
+        "example": "reduced",
+        "description": "Key"
+      },
+      {
+        "name": "rate",
+        "type": "json",
+        "required": false,
+        "example": {
+          "name": "DE reduced",
+          "amount": 0.07,
+          "country": "DE"
+        },
+        "description": "Rate"
+      }
+    ],
+    "queryParams": [
+      "expand"
+    ],
+    "description": "post TaxCategories",
+    "folder": "Tax-categories",
+    "subFolder": "Update actions",
+    "isUpdateAction": true,
+    "requiresId": true,
+    "requiresKey": false,
+    "requiresVersion": true
+  },
+  "addTaxClass": {
+    "name": "AddTaxClass",
+    "value": "addTaxClass",
+    "method": "POST",
+    "urlTemplate": "/{{project-key}}/tax-categories/{{tax-category-id}}",
+    "bodyFields": [
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "example": "placeholder",
+        "description": "Version"
+      },
+      {
+        "name": "actions",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "action": "addTaxClass",
+            "taxClass": "food",
+            "rates": [
+              {
+                "country": "DE",
+                "managedRate": "reduced"
+              }
+            ]
+          }
+        ],
+        "description": "Actions"
+      }
+    ],
+    "actionBodyFields": [
+      {
+        "name": "taxClass",
+        "type": "string",
+        "required": false,
+        "example": "food",
+        "description": "Tax Class"
+      },
+      {
+        "name": "rates",
+        "type": "json",
+        "required": false,
+        "example": [
+          {
+            "country": "DE",
+            "managedRate": "reduced"
+          }
+        ],
+        "description": "Rates"
+      }
+    ],
+    "queryParams": [
+      "expand"
+    ],
+    "description": "post TaxCategories",
+    "folder": "Tax-categories",
+    "subFolder": "Update actions",
+    "isUpdateAction": true,
+    "requiresId": true,
+    "requiresKey": false,
+    "requiresVersion": true
   },
   "addTaxRate": {
     "name": "AddTaxRate",
@@ -36131,6 +36456,222 @@
           "country": "DE"
         },
         "description": "Tax Rate"
+      }
+    ],
+    "queryParams": [
+      "expand"
+    ],
+    "description": "post TaxCategories",
+    "folder": "Tax-categories",
+    "subFolder": "Update actions",
+    "isUpdateAction": true,
+    "requiresId": true,
+    "requiresKey": false,
+    "requiresVersion": true
+  },
+  "changeManagedTaxRate": {
+    "name": "ChangeManagedTaxRate",
+    "value": "changeManagedTaxRate",
+    "method": "POST",
+    "urlTemplate": "/{{project-key}}/tax-categories/{{tax-category-id}}",
+    "bodyFields": [
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "example": "placeholder",
+        "description": "Version"
+      },
+      {
+        "name": "actions",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "action": "changeManagedTaxRate",
+            "key": "reduced",
+            "rate": {
+              "name": "DE reduced",
+              "amount": 0.05,
+              "country": "DE"
+            }
+          }
+        ],
+        "description": "Actions"
+      }
+    ],
+    "actionBodyFields": [
+      {
+        "name": "key",
+        "type": "string",
+        "required": false,
+        "example": "reduced",
+        "description": "Key"
+      },
+      {
+        "name": "rate",
+        "type": "json",
+        "required": false,
+        "example": {
+          "name": "DE reduced",
+          "amount": 0.05,
+          "country": "DE"
+        },
+        "description": "Rate"
+      }
+    ],
+    "queryParams": [
+      "expand"
+    ],
+    "description": "post TaxCategories",
+    "folder": "Tax-categories",
+    "subFolder": "Update actions",
+    "isUpdateAction": true,
+    "requiresId": true,
+    "requiresKey": false,
+    "requiresVersion": true
+  },
+  "removeManagedTaxRate": {
+    "name": "RemoveManagedTaxRate",
+    "value": "removeManagedTaxRate",
+    "method": "POST",
+    "urlTemplate": "/{{project-key}}/tax-categories/{{tax-category-id}}",
+    "bodyFields": [
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "example": "placeholder",
+        "description": "Version"
+      },
+      {
+        "name": "actions",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "action": "removeManagedTaxRate",
+            "key": "reduced",
+            "country": "DE"
+          }
+        ],
+        "description": "Actions"
+      }
+    ],
+    "actionBodyFields": [
+      {
+        "name": "key",
+        "type": "string",
+        "required": false,
+        "example": "reduced",
+        "description": "Key"
+      },
+      {
+        "name": "country",
+        "type": "string",
+        "required": false,
+        "example": "DE",
+        "description": "Country"
+      }
+    ],
+    "queryParams": [
+      "expand"
+    ],
+    "description": "post TaxCategories",
+    "folder": "Tax-categories",
+    "subFolder": "Update actions",
+    "isUpdateAction": true,
+    "requiresId": true,
+    "requiresKey": false,
+    "requiresVersion": true
+  },
+  "removeTaxClass": {
+    "name": "RemoveTaxClass",
+    "value": "removeTaxClass",
+    "method": "POST",
+    "urlTemplate": "/{{project-key}}/tax-categories/{{tax-category-id}}",
+    "bodyFields": [
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "example": "placeholder",
+        "description": "Version"
+      },
+      {
+        "name": "actions",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "action": "removeTaxClass",
+            "taxClass": "food"
+          }
+        ],
+        "description": "Actions"
+      }
+    ],
+    "actionBodyFields": [
+      {
+        "name": "taxClass",
+        "type": "string",
+        "required": false,
+        "example": "food",
+        "description": "Tax Class"
+      }
+    ],
+    "queryParams": [
+      "expand"
+    ],
+    "description": "post TaxCategories",
+    "folder": "Tax-categories",
+    "subFolder": "Update actions",
+    "isUpdateAction": true,
+    "requiresId": true,
+    "requiresKey": false,
+    "requiresVersion": true
+  },
+  "removeTaxClassRate": {
+    "name": "RemoveTaxClassRate",
+    "value": "removeTaxClassRate",
+    "method": "POST",
+    "urlTemplate": "/{{project-key}}/tax-categories/{{tax-category-id}}",
+    "bodyFields": [
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "example": "placeholder",
+        "description": "Version"
+      },
+      {
+        "name": "actions",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "action": "removeTaxClassRate",
+            "taxClass": "food",
+            "country": "DE"
+          }
+        ],
+        "description": "Actions"
+      }
+    ],
+    "actionBodyFields": [
+      {
+        "name": "taxClass",
+        "type": "string",
+        "required": false,
+        "example": "food",
+        "description": "Tax Class"
+      },
+      {
+        "name": "country",
+        "type": "string",
+        "required": false,
+        "example": "DE",
+        "description": "Country"
       }
     ],
     "queryParams": [
@@ -36241,6 +36782,68 @@
           "country": "DE"
         },
         "description": "Tax Rate"
+      }
+    ],
+    "queryParams": [
+      "expand"
+    ],
+    "description": "post TaxCategories",
+    "folder": "Tax-categories",
+    "subFolder": "Update actions",
+    "isUpdateAction": true,
+    "requiresId": true,
+    "requiresKey": false,
+    "requiresVersion": true
+  },
+  "setTaxClassRate": {
+    "name": "SetTaxClassRate",
+    "value": "setTaxClassRate",
+    "method": "POST",
+    "urlTemplate": "/{{project-key}}/tax-categories/{{tax-category-id}}",
+    "bodyFields": [
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "example": "placeholder",
+        "description": "Version"
+      },
+      {
+        "name": "actions",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "action": "setTaxClassRate",
+            "taxClass": "food",
+            "country": "DE",
+            "managedRate": "reduced"
+          }
+        ],
+        "description": "Actions"
+      }
+    ],
+    "actionBodyFields": [
+      {
+        "name": "taxClass",
+        "type": "string",
+        "required": false,
+        "example": "food",
+        "description": "Tax Class"
+      },
+      {
+        "name": "country",
+        "type": "string",
+        "required": false,
+        "example": "DE",
+        "description": "Country"
+      },
+      {
+        "name": "managedRate",
+        "type": "string",
+        "required": false,
+        "example": "reduced",
+        "description": "Managed Rate"
       }
     ],
     "queryParams": [
