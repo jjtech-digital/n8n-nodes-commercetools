@@ -29780,6 +29780,52 @@
     "requiresKey": false,
     "requiresVersion": true
   },
+  "setTaxBasis": {
+    "name": "SetTaxBasis",
+    "value": "setTaxBasis",
+    "method": "POST",
+    "urlTemplate": "/{{project-key}}/standalone-prices/{{standalone-price-id}}",
+    "bodyFields": [
+      {
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "example": "placeholder",
+        "description": "Version"
+      },
+      {
+        "name": "actions",
+        "type": "json",
+        "required": true,
+        "example": [
+          {
+            "action": "setTaxBasis",
+            "taxBasis": "Net"
+          }
+        ],
+        "description": "Actions"
+      }
+    ],
+    "actionBodyFields": [
+      {
+        "name": "taxBasis",
+        "type": "string",
+        "required": false,
+        "example": "Net",
+        "description": "Tax Basis"
+      }
+    ],
+    "queryParams": [
+      "expand"
+    ],
+    "description": "If a modification is already in progress for the exact combination of SKU and price scope fields, an [ExactLockConflict](ctp:api:type:ExactLockConflictError) error is returned.\n\nIf a modification is already in progress for the combination of SKU and price scope fields (but potentially different validity period), a [ValidityLockConflict](ctp:api:type:ValidityLockConflictError) error is returned.\n",
+    "folder": "Standalone-prices",
+    "subFolder": "Update actions",
+    "isUpdateAction": true,
+    "requiresId": true,
+    "requiresKey": false,
+    "requiresVersion": true
+  },
   "setValidFrom": {
     "name": "SetValidFrom",
     "value": "setValidFrom",
